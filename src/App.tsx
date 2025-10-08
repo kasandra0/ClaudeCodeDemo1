@@ -6,6 +6,8 @@ import HomeSmoothie from './pages/HomeSmoothie';
 import CreateSmoothie from './pages/CreateSmoothie';
 import UpdateSmoothie from './pages/UpdateSmoothie';
 import NavigationBar from './components/NavigationBar';
+import Signup from './components/Signup';
+import Signin from './components/Signin';
 
 function App() {
 
@@ -17,6 +19,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Dashboard />} />
           <Route path="/calendar" element={<CalendarView />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/signin" element={<Signin />} />
           <Route path="/smoothies" element={<HomeSmoothie />} />
           <Route path="/smoothies/create" element={<CreateSmoothie />} />
           <Route path="/smoothies/:id" element={<UpdateSmoothie />} />
