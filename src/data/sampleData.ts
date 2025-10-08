@@ -1,5 +1,5 @@
 // Sample data following the Rootine Habit Tracker data models
-import type { User, Habit, LogEntry } from './types';
+import type { User, Habit, LogEntry } from '../types/types';
 
 // Sample User
 export const sampleUser: User = {

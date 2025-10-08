@@ -1,5 +1,6 @@
 import React from 'react';
 import { sampleHabits, sampleLogEntries } from '../data/sampleData';
+import NavigationBar from './NavigationBar';
 
 const CalendarView: React.FC = () => {
   // Generate last 30 days
@@ -65,6 +66,7 @@ const CalendarView: React.FC = () => {
   const weeks = groupByWeek(last30Days);
 
   return (
+    <>
     <div className="min-h-screen bg-cream p-6">
       <div className="max-w-6xl mx-auto">
         <div className="bg-white rounded-lg shadow-md p-6 border border-olive">
@@ -198,6 +200,7 @@ const CalendarView: React.FC = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 
