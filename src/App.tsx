@@ -9,6 +9,7 @@ import NavigationBar from './components/NavigationBar';
 import Signup from './components/Signup';
 import Signin from './components/Signin';
 import { AuthContextProvider } from './context/AuthContext';
+import PrivateRoute from './components/PrivateRoute';
 
 function App() {
 
@@ -19,8 +20,8 @@ function App() {
           {/* Navigation */}
           <NavigationBar />
           <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/calendar" element={<CalendarView />} />
+            <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+            <Route path="/calendar" element={<PrivateRoute><CalendarView /></PrivateRoute>} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/signin" element={<Signin />} />
             <Route path="/smoothies" element={<HomeSmoothie />} />
