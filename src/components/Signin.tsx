@@ -1,14 +1,27 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { UserAuth } from '../context/AuthContext';
 
 const Signin: React.FC = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const navigate = useNavigate();
+    const { session, signInUser } = UserAuth();
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         // Handle sign-in logic here
         console.log('Email:', email, 'Password:', password);
+        try{
+            const result = await signInUser(email, password);
+            if(result.success){
+                console.log("Sign in successful, redirecting...");
+                // Redirect to home or another page after successful signin
+                navigate("/");
+            }
+        }catch(error){
+            console.error("Error signing in:", error);
+        }
     };
 
     return (

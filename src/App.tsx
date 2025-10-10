@@ -8,28 +8,30 @@ import UpdateSmoothie from './pages/UpdateSmoothie';
 import NavigationBar from './components/NavigationBar';
 import Signup from './components/Signup';
 import Signin from './components/Signin';
+import { AuthContextProvider } from './context/AuthContext';
 
 function App() {
 
   return (
     <div className="min-h-screen bg-cream">
-      <BrowserRouter>
-        {/* Navigation */}
-        <NavigationBar />
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/calendar" element={<CalendarView />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/signin" element={<Signin />} />
-          <Route path="/smoothies" element={<HomeSmoothie />} />
-          <Route path="/smoothies/create" element={<CreateSmoothie />} />
-          <Route path="/smoothies/:id" element={<UpdateSmoothie />} />
-        </Routes>
-      </BrowserRouter>
+      <AuthContextProvider>
+        <BrowserRouter>
+          {/* Navigation */}
+          <NavigationBar />
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/calendar" element={<CalendarView />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/signin" element={<Signin />} />
+            <Route path="/smoothies" element={<HomeSmoothie />} />
+            <Route path="/smoothies/create" element={<CreateSmoothie />} />
+            <Route path="/smoothies/:id" element={<UpdateSmoothie />} />
+          </Routes>
+        </BrowserRouter>
+      </AuthContextProvider>
 
       {/* Main Content */}
-      <main>
-      </main>
+      <main></main>
     </div>
   );
 }
