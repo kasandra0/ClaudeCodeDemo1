@@ -38,7 +38,7 @@ const items = [
   },
   {
     title: "Settings",
-    url: "#",
+    url: "/reset-password",
     icon: Settings,
   },
 ];

@@ -8,6 +8,7 @@ import UpdateSmoothie from './pages/UpdateSmoothie';
 import NavigationBar from './components/NavigationBar';
 import Signup from './components/auth/Signup';
 import Signin from './components/auth/Signin';
+import ResetPassword from './components/auth/ResetPassword';
 import { AuthContextProvider } from './context/AuthContext';
 import PrivateRoute from './components/PrivateRoute';
 
@@ -21,6 +22,7 @@ function App() {
           <Routes>
             <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
             <Route path="/calendar" element={<PrivateRoute><CalendarView /></PrivateRoute>} />
+            <Route path="/reset-password" element={<PrivateRoute><ResetPassword /></PrivateRoute>} />
             <Route path="/signup" element={<Signup />} />
             <Route path="/signin" element={<Signin />} />
             <Route path="/smoothies" element={<HomeSmoothie />} />

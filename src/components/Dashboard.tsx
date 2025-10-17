@@ -13,7 +13,6 @@ import HabitsList from "./dashboard/HabitsList";
 import HabitsByCategory from "./dashboard/HabitsByCategory";
 import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
 import { AppSidebar } from "./app-sidebar";
-import NavigationBar from "./NavigationBar";
 
 const Dashboard: React.FC = () => {
   const [selectedDate] = useState<string>("2025-10-01");

@@ -59,8 +59,26 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  // Update Password
+  const updatePassword = async (newPassword: string) => {
+    try {
+      const { data, error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+      if (error) {
+        console.log("Error updating password:", error.message);
+        return { success: false, error };
+      }
+      console.log("Password updated successfully:", data);
+      return { success: true, data };
+    } catch (error) {
+      console.error("Error updating password:", error);
+      return { success: false, error };
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ session, signUpNewUser, signInUser, signOutUser }}>
+    <AuthContext.Provider value={{ session, signUpNewUser, signInUser, signOutUser, updatePassword }}>
       {children}
     </AuthContext.Provider>
   );
