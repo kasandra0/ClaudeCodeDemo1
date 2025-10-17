@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { UserAuth } from "../context/AuthContext";
-import supabase from "../config/supabaseClient";
+import { UserAuth } from "../../context/AuthContext";
+import supabase from "../../config/supabaseClient";
 
 interface SignupFormData {
   username: string;

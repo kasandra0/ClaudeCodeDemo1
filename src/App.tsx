@@ -6,8 +6,8 @@ import HomeSmoothie from './pages/HomeSmoothie';
 import CreateSmoothie from './pages/CreateSmoothie';
 import UpdateSmoothie from './pages/UpdateSmoothie';
 import NavigationBar from './components/NavigationBar';
-import Signup from './components/Signup';
-import Signin from './components/Signin';
+import Signup from './components/auth/Signup';
+import Signin from './components/auth/Signin';
 import { AuthContextProvider } from './context/AuthContext';
 import PrivateRoute from './components/PrivateRoute';
 
@@ -18,7 +18,6 @@ function App() {
       <AuthContextProvider>
         <BrowserRouter>
           {/* Navigation */}
-          <NavigationBar />
           <Routes>
             <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
             <Route path="/calendar" element={<PrivateRoute><CalendarView /></PrivateRoute>} />

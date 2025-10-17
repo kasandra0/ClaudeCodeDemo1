@@ -1,6 +1,8 @@
 import React from 'react';
 import { sampleHabits, sampleLogEntries } from '../data/sampleData';
 import NavigationBar from './NavigationBar';
+import { SidebarProvider, SidebarTrigger } from "./ui/sidebar";
+import { AppSidebar } from "./app-sidebar";
 
 const CalendarView: React.FC = () => {
   // Generate last 30 days
@@ -68,6 +70,9 @@ const CalendarView: React.FC = () => {
   return (
     <>
     <div className="min-h-screen bg-cream p-6">
+      <SidebarProvider>
+        <AppSidebar />
+        <SidebarTrigger className="z-50 p-2 bg-forest text-cream rounded-md hover:bg-sage transition" />
       <div className="max-w-6xl mx-auto">
         <div className="bg-white rounded-lg shadow-md p-6 border border-olive">
           <h2 className="text-2xl font-semibold text-forest mb-6">
@@ -199,6 +204,7 @@ const CalendarView: React.FC = () => {
           </div>
         </div>
       </div>
+      </SidebarProvider>
     </div>
     </>
   );

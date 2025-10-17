@@ -18,7 +18,7 @@ const DashboardHeader: React.FC<DashboardHeaderProps> = ({ userName }) => {
     <div className="mb-8">
       <div className="flex justify-between items-start mb-2">
         <h1 className="text-4xl font-bold text-forest">
-          Welcome back, {userName}!
+          Welcome back!
         </h1>
         <button
           onClick={handleSignOut}
